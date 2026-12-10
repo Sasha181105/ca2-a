@@ -1,4 +1,4 @@
-name: "Bash Script CI
+name: "Bash Script CI"
 on:
   push:
     branches: [ main ]
@@ -8,7 +8,7 @@ jobs:
     steps:
       - name: Run Bash Syntax & ShellCheck Linter
         run: |
-          for f in $(find  -name "*.sh"); do
+          for f in $(find . -name "*.sh"); do
             echo "Checking $f..."
             bash -n "$f"
             shellcheck "$f"
